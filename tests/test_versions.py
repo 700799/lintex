@@ -149,3 +149,11 @@ def test_search_stops_at_the_repository_boundary(tmp_path):
     repo = tmp_path / "repo"
     (repo / ".git").mkdir(parents=True)
     assert flagged(repo) == {"pydantic", "openai"}
+
+
+def test_method_entries_respect_pinned_versions(tmp_path):
+    (tmp_path / "a.py").write_text("out = df.applymap(str)\n")
+    assert Linter(load_config(tmp_path)).lint_file(tmp_path / "a.py")
+    versions.discover.cache_clear()
+    (tmp_path / "requirements.txt").write_text("pandas==2.2.3\n")  # applymap left in 3.0
+    assert Linter(load_config(tmp_path)).lint_file(tmp_path / "a.py") == []

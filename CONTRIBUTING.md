@@ -37,6 +37,24 @@ fix = "Use `import urllib3` directly."
 ```
 
 Write the `fix` as something an agent can paste: the replacement, not a description of it.
+
+Check the entry against the real package before you open the PR. Memory of a changelog is not
+enough: `numpy.bool` was removed in 1.24 and came back in 2.0, and several "removed" names turn
+out to be stubs that still import. In a scratch environment, install the library and run:
+
+```bash
+python scripts/verify_knowledge.py     # removed names are gone, deprecated ones still exist,
+                                       # and every `rewrite` target is real
+```
+
+Get the `version` right too. A project pinned below it is not warned (see "Third-party removals"
+in the README), so it must be the first release without the name. The quick way to find it is
+to try the import under the releases on either side:
+`uv run --isolated --with "pandas<3.0" python -c "import pandas; pandas.value_counts"`.
+
+A `[[method]]` entry matches the method name on any object, so use it only for names no other
+library would plausibly have (`find_element_by_id`, `applymap`), never for ordinary words
+(`append`, `execute`, `getsize`).
 Add a line to `tests/test_rules_hallucinations.py` showing it fires. Stdlib module removals and
 `@deprecated` names are generated into `typeshed.json`; don't edit that file, regenerate it
 with `python -m lintex.knowledge.sync --from-mypy` (stdlib) or `--typeshed PATH` (with

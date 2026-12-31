@@ -11,6 +11,16 @@ severities may change between minor versions as they are tuned on real codebases
 
 ### Added
 
+- About 290 more LX101 entries for breaking changes in widely used libraries: NumPy 2.x, pandas
+  2 and 3, SciPy 1.12-1.15, scikit-learn, Django 4 and 5, Werkzeug 3, Jinja2 3.1, Flask 3,
+  SQLAlchemy 2, matplotlib 3.8/3.9, seaborn, networkx 3, Selenium 4 (`find_element_by_*`),
+  Streamlit (`st.cache`, `st.experimental_*`), Transformers 5, huggingface_hub 1.0, datasets 3,
+  LangChain 1.0, PyPDF2 3, pymongo 4, tweepy 4, python-telegram-bot 20, and abandoned packages
+  (`nose`, `aioredis`, BeautifulSoup 3). Each was checked against the installed package, and
+  the removal version was confirmed by installing the releases on either side.
+- `scripts/verify_knowledge.py` checks curated third-party entries against whatever is
+  installed: removed names are gone, deprecated names exist, rewrite targets are real.
+
 - LX101 is aware of third-party versions. A removed or deprecated library API is not reported
   when the project is pinned below the version that removed it (`pydantic==1.10` with
   `pydantic.BaseSettings`). Versions come from `package-versions` in the config, lockfiles
@@ -22,6 +32,13 @@ severities may change between minor versions as they are tuned on real codebases
   fail when any rule's count rises above the recorded baseline.
 
 ### Fixed
+
+- `numpy.bool` and `numpy.long` are no longer reported: NumPy 2.0 brought both back.
+- LangChain's legacy modules (`langchain.llms`, `langchain.schema`, `LLMChain`, ...) and
+  `matplotlib.cm.get_cmap` are now errors with the right removal version (LangChain 1.0,
+  matplotlib 3.9) instead of deprecation warnings; pydantic's `error_wrappers`, `generics`,
+  `json` and `tools` shims, which still import, are warnings instead of errors.
+- Version-aware skipping now also applies to method entries (`.parse_obj()`, `.applymap()`).
 
 - `# lintex: ignore` and `# lintex: skip-file` are only honoured in real comments, not inside
   string literals or docstrings.

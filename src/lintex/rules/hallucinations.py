@@ -143,6 +143,7 @@ class KnownBadApiRule(Rule):
                 and node.func.attr not in ctx.defined_functions  # the file implements it
                 and ctx.resolve(node.func.value) is None  # a module function, not a method
                 and not is_compat_guarded(node, ctx)
+                and not _still_exists(entry, ctx)
             ):
                 target = _target(ctx)
                 v = self.violation(

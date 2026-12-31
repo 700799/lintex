@@ -185,8 +185,12 @@ LX101's list of removed, deprecated and Python-2-only names lives in two data fi
 
 The curated pack also covers the Python 2 names agents still produce (`xrange`, `unicode`,
 `raw_input`, `md5`, `string.join`, ...) and the migrations they most often get wrong: pydantic
-1 → 2, openai 0.x → 1.x, LangChain 0.1 → 0.2+, TensorFlow 1 → 2, Django, Flask, Pillow,
-scikit-learn, pytest.
+1 → 2, openai 0.x → 1.x, LangChain 0.x → 1.0, TensorFlow 1 → 2, NumPy 2, pandas 2 and 3, SciPy,
+scikit-learn, Django, Flask, Werkzeug, Jinja2, SQLAlchemy 2, matplotlib, seaborn, networkx,
+Selenium 4, Streamlit, Transformers 5, huggingface_hub, datasets, Pillow, pytest, PyPDF2,
+pymongo, tweepy, python-telegram-bot and more. Entries for third-party libraries are checked
+against the real packages (`scripts/verify_knowledge.py`), including the release each name
+disappeared in.
 
 Removals are judged against the project's minimum Python: lintex reads `requires-python` from
 `pyproject.toml` (or `target-version = "py311"` under `[tool.lintex]`). `import cgi` is an

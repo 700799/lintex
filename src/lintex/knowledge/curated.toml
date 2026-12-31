@@ -685,14 +685,16 @@ fix = "Use `from collections.abc import {name}`."
 rewrite = "collections.abc.{name}"
 names = { Awaitable = "", Coroutine = "", AsyncIterable = "", AsyncIterator = "", AsyncGenerator = "", Hashable = "", Iterable = "", Iterator = "", Generator = "", Reversible = "", Sized = "", Container = "", Callable = "", Collection = "", Set = "", MutableSet = "", Mapping = "", MutableMapping = "", MappingView = "", KeysView = "", ItemsView = "", ValuesView = "", Sequence = "", MutableSequence = "", ByteString = "" }
 
+# `numpy.bool` and `numpy.long` are deliberately absent: removed in 1.24, they exist again
+# from NumPy 2.0 (as the NumPy scalar types), so flagging them is wrong on current NumPy.
 [[family]]
 prefix = "numpy"
 status = "removed"
 package = "NumPy"
 version = "1.24/2.0"
 fix = "Use {replacement}."
-rewrites = { float = "float", int = "int", bool = "bool", object = "object", str = "str", long = "int", unicode = "str", complex = "complex", float_ = "numpy.float64", complex_ = "numpy.complex128", string_ = "numpy.bytes_", unicode_ = "numpy.str_", NaN = "numpy.nan", NAN = "numpy.nan", Inf = "numpy.inf", Infinity = "numpy.inf", PINF = "numpy.inf", product = "numpy.prod", cumproduct = "numpy.cumprod", alltrue = "numpy.all", sometrue = "numpy.any", round_ = "numpy.round" }
-names = { float = "the builtin `float` (or `numpy.float64`)", int = "the builtin `int` (or `numpy.int64`)", bool = "the builtin `bool` (or `numpy.bool_`)", object = "the builtin `object`", str = "the builtin `str`", long = "the builtin `int`", unicode = "the builtin `str`", complex = "the builtin `complex`", float_ = "`numpy.float64`", complex_ = "`numpy.complex128`", string_ = "`numpy.bytes_`", unicode_ = "`numpy.str_`", NaN = "`numpy.nan`", NAN = "`numpy.nan`", Inf = "`numpy.inf`", Infinity = "`numpy.inf`", PINF = "`numpy.inf`", NINF = "`-numpy.inf`", product = "`numpy.prod`", cumproduct = "`numpy.cumprod`", alltrue = "`numpy.all`", sometrue = "`numpy.any`", round_ = "`numpy.round`", asfarray = "`numpy.asarray(x, dtype=float)`", asscalar = "`arr.item()`", rank = "`numpy.ndim`", typeDict = "`numpy.sctypeDict`" }
+rewrites = { float = "float", int = "int", object = "object", str = "str", unicode = "str", complex = "complex", float_ = "numpy.float64", complex_ = "numpy.complex128", string_ = "numpy.bytes_", unicode_ = "numpy.str_", NaN = "numpy.nan", NAN = "numpy.nan", Inf = "numpy.inf", Infinity = "numpy.inf", PINF = "numpy.inf", product = "numpy.prod", cumproduct = "numpy.cumprod", alltrue = "numpy.all", sometrue = "numpy.any", round_ = "numpy.round" }
+names = { float = "the builtin `float` (or `numpy.float64`)", int = "the builtin `int` (or `numpy.int64`)", object = "the builtin `object`", str = "the builtin `str`", unicode = "the builtin `str`", complex = "the builtin `complex`", float_ = "`numpy.float64`", complex_ = "`numpy.complex128`", string_ = "`numpy.bytes_`", unicode_ = "`numpy.str_`", NaN = "`numpy.nan`", NAN = "`numpy.nan`", Inf = "`numpy.inf`", Infinity = "`numpy.inf`", PINF = "`numpy.inf`", NINF = "`-numpy.inf`", product = "`numpy.prod`", cumproduct = "`numpy.cumprod`", alltrue = "`numpy.all`", sometrue = "`numpy.any`", round_ = "`numpy.round`", asfarray = "`numpy.asarray(x, dtype=float)`", asscalar = "`arr.item()`", rank = "`numpy.ndim`", typeDict = "`numpy.sctypeDict`" }
 
 # -- Methods: wrong on any receiver ----------------------------------------------
 
@@ -1249,7 +1251,7 @@ fix = "Use `json.dumps(TypeAdapter(T).json_schema())`."
 
 [[api]]
 name = "pydantic.error_wrappers"
-status = "removed"
+status = "deprecated"
 package = "pydantic"
 version = "2.0"
 fix = "Use `from pydantic import ValidationError`."
@@ -1270,24 +1272,24 @@ fix = "Raise `ValueError` inside the validator; pydantic wraps it into a `Valida
 
 [[api]]
 name = "pydantic.tools"
-status = "removed"
+status = "deprecated"
 package = "pydantic"
 version = "2.0"
 fix = "Use `pydantic.TypeAdapter` for `parse_obj_as` / `schema_of`."
 
 [[api]]
 name = "pydantic.json"
-status = "removed"
+status = "deprecated"
 package = "pydantic"
 version = "2.0"
 fix = "Use `model.model_dump_json()` or `pydantic_core.to_jsonable_python(obj)`."
 
 [[api]]
 name = "pydantic.generics"
-status = "removed"
+status = "deprecated"
 package = "pydantic"
 version = "2.0"
-fix = "Subclass `BaseModel` together with `typing.Generic[T]`; `GenericModel` is gone."
+fix = "Subclass `BaseModel` together with `typing.Generic[T]`; `GenericModel` is a deprecated alias."
 
 [[api]]
 name = "pydantic.ConstrainedStr"
@@ -1499,44 +1501,44 @@ fix = "Use `AzureOpenAI(api_version=...)`."
 
 [[api]]
 name = "langchain.schema"
-status = "deprecated"
+status = "removed"
 package = "langchain"
-version = "0.2"
+version = "1.0"
 fix = "Import from `langchain_core`, e.g. `from langchain_core.messages import HumanMessage` or `from langchain_core.documents import Document`."
 
 [[api]]
 name = "langchain.prompts"
-status = "deprecated"
+status = "removed"
 package = "langchain"
-version = "0.2"
+version = "1.0"
 fix = "Use `from langchain_core.prompts import ChatPromptTemplate, PromptTemplate`."
 
 [[api]]
 name = "langchain.text_splitter"
-status = "deprecated"
+status = "removed"
 package = "langchain"
-version = "0.2"
+version = "1.0"
 fix = "`pip install langchain-text-splitters` and `from langchain_text_splitters import RecursiveCharacterTextSplitter`."
 
 [[api]]
 name = "langchain.vectorstores"
-status = "deprecated"
+status = "removed"
 package = "langchain"
-version = "0.2"
+version = "1.0"
 fix = "`pip install langchain-community` and import from `langchain_community.vectorstores` (or the provider package, e.g. `langchain_chroma`)."
 
 [[api]]
 name = "langchain.document_loaders"
-status = "deprecated"
+status = "removed"
 package = "langchain"
-version = "0.2"
+version = "1.0"
 fix = "`pip install langchain-community` and import from `langchain_community.document_loaders`."
 
 [[api]]
 name = "langchain.utilities"
-status = "deprecated"
+status = "removed"
 package = "langchain"
-version = "0.2"
+version = "1.0"
 fix = "`pip install langchain-community` and import from `langchain_community.utilities`."
 
 [[api]]
@@ -1548,9 +1550,9 @@ fix = "Use the provider package (`from langchain_openai import ChatOpenAI`, `fro
 
 [[api]]
 name = "langchain.llms"
-status = "deprecated"
+status = "removed"
 package = "langchain"
-version = "0.2"
+version = "1.0"
 fix = "Use the provider package (`from langchain_openai import OpenAI`) or `langchain_community.llms`."
 
 [[api]]
@@ -1562,30 +1564,30 @@ fix = "Use the provider package (`from langchain_openai import OpenAIEmbeddings`
 
 [[api]]
 name = "langchain.chains.LLMChain"
-status = "deprecated"
+status = "removed"
 package = "langchain"
-version = "0.2"
+version = "1.0"
 fix = "Compose with LCEL: `chain = prompt | llm` and call `chain.invoke({...})`."
 
 [[api]]
 name = "langchain.agents.initialize_agent"
-status = "deprecated"
+status = "removed"
 package = "langchain"
-version = "0.2"
+version = "1.0"
 fix = "Use `create_tool_calling_agent` / `create_react_agent` with `AgentExecutor`, or a LangGraph prebuilt agent."
 
 [[api]]
 name = "langchain.memory.ConversationBufferMemory"
-status = "deprecated"
+status = "removed"
 package = "langchain"
-version = "0.2"
+version = "1.0"
 fix = "Use `RunnableWithMessageHistory`, or LangGraph persistence (checkpointers)."
 
 [[api]]
 name = "langchain.callbacks.get_openai_callback"
-status = "deprecated"
+status = "removed"
 package = "langchain"
-version = "0.2"
+version = "1.0"
 fix = "Use `from langchain_community.callbacks import get_openai_callback`."
 
 # -- Third-party: others agents get wrong -------------------------------------------
@@ -1642,9 +1644,9 @@ fix = "Import from `sklearn.ensemble` directly."
 
 [[api]]
 name = "matplotlib.cm.get_cmap"
-status = "deprecated"
+status = "removed"
 package = "matplotlib"
-version = "3.7"
+version = "3.9"
 fix = "Use `matplotlib.colormaps[name]` (or `matplotlib.colormaps.get_cmap(name)`)."
 
 [[api]]
@@ -1889,3 +1891,2176 @@ status = "removed"
 package = "TensorFlow"
 version = "2.0"
 fix = "Use `tf.keras.layers.LSTM` / `GRU` / `SimpleRNN`."
+
+# ==================================================================================
+# Breaking changes in widely used libraries.
+#
+# Every entry below was checked against the real packages: the name is absent from
+# (or raises in) the current release, and for most entries the `version` is the first
+# release where that is true, found by installing the releases on either side. See
+# CONTRIBUTING.md ("Add an API knowledge entry") and scripts/verify_knowledge.py.
+# ==================================================================================
+
+# -- Third-party: NumPy ---------------------------------------------------------
+
+[[api]]
+name = "numpy.longfloat"
+rewrite = "numpy.longdouble"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.longdouble`."
+
+[[api]]
+name = "numpy.singlecomplex"
+rewrite = "numpy.complex64"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.complex64`."
+
+[[api]]
+name = "numpy.cfloat"
+rewrite = "numpy.complex128"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.complex128`."
+
+[[api]]
+name = "numpy.longcomplex"
+rewrite = "numpy.clongdouble"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.clongdouble`."
+
+[[api]]
+name = "numpy.clongfloat"
+rewrite = "numpy.clongdouble"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.clongdouble`."
+
+[[api]]
+name = "numpy.infty"
+rewrite = "numpy.inf"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.inf`."
+
+[[api]]
+name = "numpy.mat"
+rewrite = "numpy.asmatrix"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.asmatrix`, or better a regular 2-D array."
+
+[[api]]
+name = "numpy.msort"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.sort(a, axis=0)`."
+
+[[api]]
+name = "numpy.in1d"
+status = "removed"
+package = "NumPy"
+version = "2.4"
+fix = "Use `np.isin`."
+
+[[api]]
+name = "numpy.trapz"
+status = "removed"
+package = "NumPy"
+version = "2.4"
+fix = "Use `np.trapezoid`."
+
+[[api]]
+name = "numpy.row_stack"
+rewrite = "numpy.vstack"
+status = "removed"
+package = "NumPy"
+version = "2.5"
+fix = "Use `np.vstack`."
+
+[[api]]
+name = "numpy.find_common_type"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.result_type` or `np.promote_types`."
+
+[[api]]
+name = "numpy.cast"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.asarray(x, dtype=...)`."
+
+[[api]]
+name = "numpy.issubclass_"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use the builtin `issubclass`."
+
+[[api]]
+name = "numpy.issctype"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `issubclass(t, np.generic)`."
+
+[[api]]
+name = "numpy.maximum_sctype"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Name the dtype you want explicitly, e.g. `np.float64`."
+
+[[api]]
+name = "numpy.obj2sctype"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.dtype(obj).type`."
+
+[[api]]
+name = "numpy.sctype2char"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.dtype(t).char`."
+
+[[api]]
+name = "numpy.sctypes"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "List the dtypes you need explicitly."
+
+[[api]]
+name = "numpy.set_string_function"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.set_printoptions(formatter=...)`."
+
+[[api]]
+name = "numpy.safe_eval"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `ast.literal_eval`."
+
+[[api]]
+name = "numpy.recfromcsv"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.genfromtxt(..., delimiter=',')`."
+
+[[api]]
+name = "numpy.recfromtxt"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.genfromtxt`."
+
+[[api]]
+name = "numpy.byte_bounds"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.lib.array_utils.byte_bounds`."
+
+[[api]]
+name = "numpy.compat"
+status = "removed"
+package = "NumPy"
+version = "2.3"
+fix = "It held Python 2 shims; use the stdlib equivalents directly."
+
+[[api]]
+name = "numpy.source"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `inspect.getsource`."
+
+[[api]]
+name = "numpy.lookfor"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Search the NumPy documentation instead."
+
+[[api]]
+name = "numpy.who"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use an IDE variable explorer or `locals()`."
+
+[[api]]
+name = "numpy.deprecate"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Emit `DeprecationWarning` with `warnings.warn`."
+
+[[api]]
+name = "numpy.disp"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `print`."
+
+[[api]]
+name = "numpy.DataSource"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.lib.npyio.DataSource`."
+
+[[api]]
+name = "numpy.set_numeric_ops"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Subclass `ndarray` and override the operators (`__array_ufunc__`)."
+
+[[api]]
+name = "numpy.geterrobj"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.errstate` as a context manager."
+
+[[api]]
+name = "numpy.seterrobj"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.errstate` as a context manager."
+
+[[api]]
+name = "numpy.nbytes"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Use `np.dtype(t).itemsize`."
+
+# -- Third-party: pandas --------------------------------------------------------
+
+[[api]]
+name = "pandas.np"
+status = "removed"
+package = "pandas"
+version = "2.0"
+fix = "`import numpy as np` directly."
+
+[[api]]
+name = "pandas.datetime"
+status = "removed"
+package = "pandas"
+version = "2.0"
+fix = "`from datetime import datetime`."
+
+[[api]]
+name = "pandas.util.testing"
+status = "removed"
+package = "pandas"
+version = "2.0"
+fix = "Use `pandas.testing` (`assert_frame_equal`, `assert_series_equal`)."
+
+[[api]]
+name = "pandas.Int64Index"
+status = "removed"
+package = "pandas"
+version = "2.0"
+fix = "Use `pd.Index(..., dtype='int64')`."
+
+[[api]]
+name = "pandas.UInt64Index"
+status = "removed"
+package = "pandas"
+version = "2.0"
+fix = "Use `pd.Index(..., dtype='uint64')`."
+
+[[api]]
+name = "pandas.Float64Index"
+status = "removed"
+package = "pandas"
+version = "2.0"
+fix = "Use `pd.Index(..., dtype='float64')`."
+
+[[api]]
+name = "pandas.TimeGrouper"
+status = "removed"
+package = "pandas"
+version = "1.0"
+fix = "Use `pd.Grouper(freq=...)`."
+
+[[api]]
+name = "pandas.SparseDataFrame"
+status = "removed"
+package = "pandas"
+version = "1.0"
+fix = "Use a `DataFrame` with `pd.SparseDtype` columns."
+
+[[api]]
+name = "pandas.SparseSeries"
+status = "removed"
+package = "pandas"
+version = "1.0"
+fix = "Use a `Series` with `pd.SparseDtype`."
+
+[[api]]
+name = "pandas.io.json.json_normalize"
+status = "removed"
+package = "pandas"
+version = "2.0"
+fix = "Use `pd.json_normalize`."
+
+[[api]]
+name = "pandas.value_counts"
+status = "removed"
+package = "pandas"
+version = "3.0"
+fix = "Use `pd.Series(obj).value_counts()`."
+
+[[api]]
+name = "pandas.read_gbq"
+status = "removed"
+package = "pandas"
+version = "3.0"
+fix = "Use `pandas_gbq.read_gbq`."
+
+[[api]]
+name = "pandas.rolling_mean"
+status = "removed"
+package = "pandas"
+version = "0.23"
+fix = "Use `series.rolling(window).mean()`."
+
+[[api]]
+name = "pandas.ewma"
+status = "removed"
+package = "pandas"
+version = "0.23"
+fix = "Use `series.ewm(span=...).mean()`."
+
+[[api]]
+name = "pandas.tslib"
+status = "removed"
+package = "pandas"
+version = "0.23"
+fix = "Use the public API (`pd.Timestamp`, `pd.NaT`)."
+
+[[api]]
+name = "pandas.core.common.SettingWithCopyWarning"
+status = "removed"
+package = "pandas"
+version = "1.5"
+fix = "Use `pd.errors.SettingWithCopyWarning` (itself gone in pandas 3 with copy-on-write)."
+
+# -- Third-party: SciPy ---------------------------------------------------------
+
+[[api]]
+name = "scipy.integrate.cumtrapz"
+rewrite = "scipy.integrate.cumulative_trapezoid"
+status = "removed"
+package = "SciPy"
+version = "1.14"
+fix = "Use `scipy.integrate.cumulative_trapezoid`."
+
+[[api]]
+name = "scipy.integrate.trapz"
+rewrite = "scipy.integrate.trapezoid"
+status = "removed"
+package = "SciPy"
+version = "1.14"
+fix = "Use `scipy.integrate.trapezoid`."
+
+[[api]]
+name = "scipy.integrate.simps"
+rewrite = "scipy.integrate.simpson"
+status = "removed"
+package = "SciPy"
+version = "1.14"
+fix = "Use `scipy.integrate.simpson`."
+
+[[api]]
+name = "scipy.interpolate.interp2d"
+status = "removed"
+package = "SciPy"
+version = "1.14"
+fix = "Use `RegularGridInterpolator` (gridded data) or `bisplrep`/`bisplev` (scattered)."
+
+[[api]]
+name = "scipy.linalg.pinv2"
+rewrite = "scipy.linalg.pinv"
+status = "removed"
+package = "SciPy"
+version = "1.9"
+fix = "Use `scipy.linalg.pinv`."
+
+[[api]]
+name = "scipy.signal.gaussian"
+status = "removed"
+package = "SciPy"
+version = "1.13"
+fix = "Use `scipy.signal.windows.gaussian`."
+
+[[api]]
+name = "scipy.signal.hann"
+status = "removed"
+package = "SciPy"
+version = "1.13"
+fix = "Use `scipy.signal.windows.hann`."
+
+[[api]]
+name = "scipy.signal.hamming"
+status = "removed"
+package = "SciPy"
+version = "1.13"
+fix = "Use `scipy.signal.windows.hamming`."
+
+[[api]]
+name = "scipy.signal.blackman"
+status = "removed"
+package = "SciPy"
+version = "1.13"
+fix = "Use `scipy.signal.windows.blackman`."
+
+[[api]]
+name = "scipy.signal.cwt"
+status = "removed"
+package = "SciPy"
+version = "1.15"
+fix = "Use PyWavelets (`pywt.cwt`)."
+
+[[api]]
+name = "scipy.signal.ricker"
+status = "removed"
+package = "SciPy"
+version = "1.15"
+fix = "Use PyWavelets."
+
+[[api]]
+name = "scipy.stats.itemfreq"
+status = "removed"
+package = "SciPy"
+version = "1.3"
+fix = "Use `np.unique(a, return_counts=True)`."
+
+[[api]]
+name = "scipy.stats.binom_test"
+status = "removed"
+package = "SciPy"
+version = "1.12"
+fix = "Use `scipy.stats.binomtest`."
+
+[[api]]
+name = "scipy.array"
+status = "removed"
+package = "SciPy"
+version = "1.12"
+fix = "Use `numpy.array`; SciPy no longer re-exports NumPy functions."
+
+[[api]]
+name = "scipy.arange"
+status = "removed"
+package = "SciPy"
+version = "1.12"
+fix = "Use `numpy.arange`."
+
+[[api]]
+name = "scipy.zeros"
+status = "removed"
+package = "SciPy"
+version = "1.12"
+fix = "Use `numpy.zeros`."
+
+[[api]]
+name = "scipy.pi"
+status = "removed"
+package = "SciPy"
+version = "1.12"
+fix = "Use `numpy.pi` or `math.pi`."
+
+[[api]]
+name = "scipy.misc.imread"
+status = "removed"
+package = "SciPy"
+version = "1.2"
+fix = "Use `imageio.v3.imread`."
+
+[[api]]
+name = "scipy.misc.imresize"
+status = "removed"
+package = "SciPy"
+version = "1.3"
+fix = "Use `PIL.Image.resize` or `skimage.transform.resize`."
+
+[[api]]
+name = "scipy.misc.imsave"
+status = "removed"
+package = "SciPy"
+version = "1.2"
+fix = "Use `imageio.v3.imwrite`."
+
+[[api]]
+name = "scipy.misc.toimage"
+status = "removed"
+package = "SciPy"
+version = "1.2"
+fix = "Use `PIL.Image.fromarray`."
+
+[[api]]
+name = "scipy.misc.derivative"
+status = "removed"
+package = "SciPy"
+version = "1.12"
+fix = "Use `scipy.differentiate.derivative` (SciPy 1.15+) or `numpy.gradient`."
+
+[[api]]
+name = "scipy.misc.face"
+status = "removed"
+package = "SciPy"
+version = "1.12"
+fix = "Use `scipy.datasets.face`."
+
+[[api]]
+name = "scipy.misc.ascent"
+status = "removed"
+package = "SciPy"
+version = "1.12"
+fix = "Use `scipy.datasets.ascent`."
+
+[[api]]
+name = "scipy.misc.electrocardiogram"
+status = "removed"
+package = "SciPy"
+version = "1.12"
+fix = "Use `scipy.datasets.electrocardiogram`."
+
+# -- Third-party: scikit-learn --------------------------------------------------
+
+[[api]]
+name = "sklearn.metrics.plot_confusion_matrix"
+status = "removed"
+package = "scikit-learn"
+version = "1.2"
+fix = "Use `ConfusionMatrixDisplay.from_estimator(...)`."
+
+[[api]]
+name = "sklearn.metrics.plot_roc_curve"
+status = "removed"
+package = "scikit-learn"
+version = "1.2"
+fix = "Use `RocCurveDisplay.from_estimator(...)`."
+
+[[api]]
+name = "sklearn.metrics.plot_precision_recall_curve"
+status = "removed"
+package = "scikit-learn"
+version = "1.2"
+fix = "Use `PrecisionRecallDisplay.from_estimator(...)`."
+
+[[api]]
+name = "sklearn.datasets.fetch_mldata"
+status = "removed"
+package = "scikit-learn"
+version = "0.22"
+fix = "Use `sklearn.datasets.fetch_openml`."
+
+[[api]]
+name = "sklearn.learning_curve"
+status = "removed"
+package = "scikit-learn"
+version = "0.20"
+fix = "Use `sklearn.model_selection`."
+
+[[api]]
+name = "sklearn.linear_model.RandomizedLasso"
+status = "removed"
+package = "scikit-learn"
+version = "0.21"
+fix = "Use `sklearn.feature_selection` with `LassoCV`."
+
+[[api]]
+name = "sklearn.neighbors.DistanceMetric"
+status = "removed"
+package = "scikit-learn"
+version = "1.3"
+fix = "Use `sklearn.metrics.DistanceMetric`."
+
+[[api]]
+name = "sklearn.utils.safe_indexing"
+status = "removed"
+package = "scikit-learn"
+version = "0.24"
+fix = "Index the array directly (`X[idx]` / `X.iloc[idx]`)."
+
+# -- Third-party: SQLAlchemy ----------------------------------------------------
+
+[[api]]
+name = "sqlalchemy.orm.mapper"
+status = "removed"
+package = "SQLAlchemy"
+version = "2.0"
+fix = "Use declarative classes, or `registry().map_imperatively(...)`."
+
+[[api]]
+name = "sqlalchemy.orm.relation"
+rewrite = "sqlalchemy.orm.relationship"
+status = "removed"
+package = "SQLAlchemy"
+version = "2.0"
+fix = "Use `sqlalchemy.orm.relationship`."
+
+[[api]]
+name = "sqlalchemy.databases"
+status = "removed"
+package = "SQLAlchemy"
+version = "2.0"
+fix = "Use `sqlalchemy.dialects`."
+
+[[api]]
+name = "sqlalchemy.interfaces"
+status = "removed"
+package = "SQLAlchemy"
+version = "1.4"
+fix = "Use the event API (`sqlalchemy.event.listens_for`)."
+
+# -- Third-party: Werkzeug ------------------------------------------------------
+
+[[api]]
+name = "werkzeug.urls.url_quote"
+status = "removed"
+package = "Werkzeug"
+version = "3.0"
+fix = "Use `urllib.parse.quote`."
+
+[[api]]
+name = "werkzeug.urls.url_unquote"
+status = "removed"
+package = "Werkzeug"
+version = "3.0"
+fix = "Use `urllib.parse.unquote`."
+
+[[api]]
+name = "werkzeug.urls.url_encode"
+status = "removed"
+package = "Werkzeug"
+version = "3.0"
+fix = "Use `urllib.parse.urlencode`."
+
+[[api]]
+name = "werkzeug.urls.url_decode"
+status = "removed"
+package = "Werkzeug"
+version = "3.0"
+fix = "Use `urllib.parse.parse_qs`."
+
+[[api]]
+name = "werkzeug.urls.url_parse"
+status = "removed"
+package = "Werkzeug"
+version = "3.0"
+fix = "Use `urllib.parse.urlsplit`."
+
+[[api]]
+name = "werkzeug.urls.url_join"
+status = "removed"
+package = "Werkzeug"
+version = "3.0"
+fix = "Use `urllib.parse.urljoin`."
+
+[[api]]
+name = "werkzeug.security.safe_str_cmp"
+status = "removed"
+package = "Werkzeug"
+version = "2.1"
+fix = "Use `hmac.compare_digest`."
+
+[[api]]
+name = "werkzeug.contrib"
+status = "removed"
+package = "Werkzeug"
+version = "1.0"
+fix = "Its pieces moved to separate packages (e.g. `cachelib`, `werkzeug.middleware`)."
+
+[[api]]
+name = "werkzeug.wrappers.BaseRequest"
+status = "removed"
+package = "Werkzeug"
+version = "2.1"
+fix = "Use `werkzeug.wrappers.Request`."
+
+[[api]]
+name = "werkzeug.wrappers.BaseResponse"
+status = "removed"
+package = "Werkzeug"
+version = "2.1"
+fix = "Use `werkzeug.wrappers.Response`."
+
+[[api]]
+name = "werkzeug.wsgi.DispatcherMiddleware"
+status = "removed"
+package = "Werkzeug"
+version = "1.0"
+fix = "Use `werkzeug.middleware.dispatcher.DispatcherMiddleware`."
+
+# -- Third-party: Jinja2 --------------------------------------------------------
+
+[[api]]
+name = "jinja2.contextfilter"
+rewrite = "jinja2.pass_context"
+status = "removed"
+package = "Jinja2"
+version = "3.1"
+fix = "Use `jinja2.pass_context`."
+
+[[api]]
+name = "jinja2.environmentfilter"
+rewrite = "jinja2.pass_environment"
+status = "removed"
+package = "Jinja2"
+version = "3.1"
+fix = "Use `jinja2.pass_environment`."
+
+[[api]]
+name = "jinja2.evalcontextfilter"
+rewrite = "jinja2.pass_eval_context"
+status = "removed"
+package = "Jinja2"
+version = "3.1"
+fix = "Use `jinja2.pass_eval_context`."
+
+[[api]]
+name = "jinja2.contextfunction"
+rewrite = "jinja2.pass_context"
+status = "removed"
+package = "Jinja2"
+version = "3.1"
+fix = "Use `jinja2.pass_context`."
+
+[[api]]
+name = "jinja2.environmentfunction"
+rewrite = "jinja2.pass_environment"
+status = "removed"
+package = "Jinja2"
+version = "3.1"
+fix = "Use `jinja2.pass_environment`."
+
+[[api]]
+name = "jinja2.ext.autoescape"
+status = "removed"
+package = "Jinja2"
+version = "3.1"
+fix = "Autoescape is built in; drop the extension."
+
+[[api]]
+name = "jinja2.ext.with_"
+status = "removed"
+package = "Jinja2"
+version = "3.1"
+fix = "`with` is built in; drop the extension."
+
+# -- Third-party: Flask ---------------------------------------------------------
+
+[[api]]
+name = "flask.json.JSONDecoder"
+status = "removed"
+package = "Flask"
+version = "2.3"
+fix = "Subclass `flask.json.provider.DefaultJSONProvider` and set `app.json`."
+
+[[api]]
+name = "flask.signals_available"
+status = "removed"
+package = "Flask"
+version = "3.0"
+fix = "Signals are always available; remove the check."
+
+[[api]]
+name = "flask.globals._app_ctx_stack"
+status = "removed"
+package = "Flask"
+version = "3.0"
+fix = "Use `flask.g` or `flask.current_app`."
+
+# -- Third-party: Django --------------------------------------------------------
+
+[[api]]
+name = "django.utils.http.urlquote"
+status = "removed"
+package = "Django"
+version = "4.0"
+fix = "Use `urllib.parse.quote`."
+
+[[api]]
+name = "django.utils.http.urlquote_plus"
+status = "removed"
+package = "Django"
+version = "4.0"
+fix = "Use `urllib.parse.quote_plus`."
+
+[[api]]
+name = "django.utils.http.urlunquote"
+status = "removed"
+package = "Django"
+version = "4.0"
+fix = "Use `urllib.parse.unquote`."
+
+[[api]]
+name = "django.utils.http.is_safe_url"
+status = "removed"
+package = "Django"
+version = "4.0"
+fix = "Use `url_has_allowed_host_and_scheme`."
+
+[[api]]
+name = "django.utils.translation.ungettext"
+rewrite = "django.utils.translation.ngettext"
+status = "removed"
+package = "Django"
+version = "4.0"
+fix = "Use `ngettext`."
+
+[[api]]
+name = "django.utils.translation.ungettext_lazy"
+rewrite = "django.utils.translation.ngettext_lazy"
+status = "removed"
+package = "Django"
+version = "4.0"
+fix = "Use `ngettext_lazy`."
+
+[[api]]
+name = "django.utils.encoding.force_unicode"
+rewrite = "django.utils.encoding.force_str"
+status = "removed"
+package = "Django"
+version = "2.0"
+fix = "Use `force_str`."
+
+[[api]]
+name = "django.utils.encoding.smart_unicode"
+rewrite = "django.utils.encoding.smart_str"
+status = "removed"
+package = "Django"
+version = "2.0"
+fix = "Use `smart_str`."
+
+[[api]]
+name = "django.utils.encoding.python_2_unicode_compatible"
+status = "removed"
+package = "Django"
+version = "3.0"
+fix = "Delete the decorator; define `__str__` only."
+
+[[api]]
+name = "django.utils.datetime_safe"
+status = "removed"
+package = "Django"
+version = "5.0"
+fix = "Use the stdlib `datetime` module."
+
+[[api]]
+name = "django.utils.baseconv"
+status = "removed"
+package = "Django"
+version = "5.0"
+fix = "Implement the conversion directly or vendor the helper."
+
+[[api]]
+name = "django.utils.lru_cache"
+status = "removed"
+package = "Django"
+version = "3.0"
+fix = "Use `functools.lru_cache`."
+
+[[api]]
+name = "django.utils.decorators.ContextDecorator"
+status = "removed"
+package = "Django"
+version = "3.0"
+fix = "Use `contextlib.ContextDecorator`."
+
+[[api]]
+name = "django.utils.functional.curry"
+status = "removed"
+package = "Django"
+version = "3.0"
+fix = "Use `functools.partial`."
+
+[[api]]
+name = "django.conf.urls.patterns"
+status = "removed"
+package = "Django"
+version = "1.10"
+fix = "Use a plain list of `path()` / `re_path()` entries."
+
+[[api]]
+name = "django.contrib.postgres.fields.jsonb"
+status = "removed"
+package = "Django"
+version = "4.0"
+fix = "Use `django.db.models.JSONField`."
+
+[[api]]
+name = "django.core.context_processors"
+status = "removed"
+package = "Django"
+version = "1.10"
+fix = "Use `django.template.context_processors`."
+
+[[api]]
+name = "django.db.models.loading"
+status = "removed"
+package = "Django"
+version = "1.9"
+fix = "Use `django.apps.apps.get_model`."
+
+[[api]]
+name = "django.contrib.staticfiles.templatetags"
+status = "removed"
+package = "Django"
+version = "3.0"
+fix = "Use `{% load static %}` / `django.templatetags.static`."
+
+[[api]]
+name = "django.db.models.permalink"
+status = "removed"
+package = "Django"
+version = "2.1"
+fix = "Call `django.urls.reverse()` in `get_absolute_url`."
+
+[[api]]
+name = "django.db.models.fields.FieldDoesNotExist"
+status = "removed"
+package = "Django"
+version = "3.1"
+fix = "Use `django.core.exceptions.FieldDoesNotExist`."
+
+[[api]]
+name = "django.utils.safestring.mark_for_escaping"
+status = "removed"
+package = "Django"
+version = "2.0"
+fix = "Use `conditional_escape`."
+
+# -- Third-party: matplotlib ----------------------------------------------------
+
+[[api]]
+name = "matplotlib.cm.register_cmap"
+status = "removed"
+package = "matplotlib"
+version = "3.9"
+fix = "Use `matplotlib.colormaps.register(cmap)`."
+
+[[api]]
+name = "matplotlib.mlab.normpdf"
+status = "removed"
+package = "matplotlib"
+version = "3.1"
+fix = "Use `scipy.stats.norm.pdf`."
+
+[[api]]
+name = "matplotlib.mlab.bivariate_normal"
+status = "removed"
+package = "matplotlib"
+version = "3.1"
+fix = "Use `scipy.stats.multivariate_normal`."
+
+[[api]]
+name = "matplotlib.mlab.griddata"
+status = "removed"
+package = "matplotlib"
+version = "3.1"
+fix = "Use `scipy.interpolate.griddata`."
+
+[[api]]
+name = "matplotlib.finance"
+status = "removed"
+package = "matplotlib"
+version = "2.2"
+fix = "Use the `mplfinance` package."
+
+[[api]]
+name = "matplotlib.docstring"
+status = "removed"
+package = "matplotlib"
+version = "3.8"
+fix = "It was internal; use `matplotlib._docstring` only if you must."
+
+[[api]]
+name = "matplotlib.cbook.mplDeprecation"
+status = "removed"
+package = "matplotlib"
+version = "3.8"
+fix = "Use `matplotlib.MatplotlibDeprecationWarning`."
+
+[[api]]
+name = "matplotlib.pyplot.ishold"
+status = "removed"
+package = "matplotlib"
+version = "3.0"
+fix = "Remove it; axes always hold."
+
+[[api]]
+name = "matplotlib.tight_layout"
+status = "removed"
+package = "matplotlib"
+version = "3.8"
+fix = "Use `fig.set_layout_engine('tight')` or `fig.tight_layout()`."
+
+# -- Third-party: seaborn -------------------------------------------------------
+
+[[api]]
+name = "seaborn.factorplot"
+status = "removed"
+package = "seaborn"
+version = "0.12"
+fix = "Use `sns.catplot`."
+
+[[api]]
+name = "seaborn.tsplot"
+status = "removed"
+package = "seaborn"
+version = "0.12"
+fix = "Use `sns.lineplot`."
+
+[[api]]
+name = "seaborn.lvplot"
+rewrite = "seaborn.boxenplot"
+status = "removed"
+package = "seaborn"
+version = "0.12"
+fix = "Use `sns.boxenplot`."
+
+[[api]]
+name = "seaborn.distplot"
+status = "deprecated"
+package = "seaborn"
+version = "0.11"
+fix = "Use `sns.histplot` (axes-level) or `sns.displot` (figure-level)."
+
+[[api]]
+name = "seaborn.apionly"
+status = "removed"
+package = "seaborn"
+version = "0.9"
+fix = "`import seaborn as sns`; it no longer changes matplotlib defaults on import."
+
+# -- Third-party: networkx ------------------------------------------------------
+
+[[api]]
+name = "networkx.from_numpy_matrix"
+rewrite = "networkx.from_numpy_array"
+status = "removed"
+package = "networkx"
+version = "3.0"
+fix = "Use `nx.from_numpy_array`."
+
+[[api]]
+name = "networkx.to_numpy_matrix"
+rewrite = "networkx.to_numpy_array"
+status = "removed"
+package = "networkx"
+version = "3.0"
+fix = "Use `nx.to_numpy_array`."
+
+[[api]]
+name = "networkx.write_gpickle"
+status = "removed"
+package = "networkx"
+version = "3.0"
+fix = "Use `pickle.dump(G, f)`."
+
+[[api]]
+name = "networkx.read_gpickle"
+status = "removed"
+package = "networkx"
+version = "3.0"
+fix = "Use `pickle.load(f)`."
+
+[[api]]
+name = "networkx.info"
+status = "removed"
+package = "networkx"
+version = "3.0"
+fix = "Use `print(G)`."
+
+[[api]]
+name = "networkx.OrderedGraph"
+rewrite = "networkx.Graph"
+status = "removed"
+package = "networkx"
+version = "3.0"
+fix = "Use `nx.Graph`; dicts keep insertion order."
+
+[[api]]
+name = "networkx.OrderedDiGraph"
+rewrite = "networkx.DiGraph"
+status = "removed"
+package = "networkx"
+version = "3.0"
+fix = "Use `nx.DiGraph`."
+
+[[api]]
+name = "networkx.connected_component_subgraphs"
+status = "removed"
+package = "networkx"
+version = "2.4"
+fix = "Use `(G.subgraph(c) for c in nx.connected_components(G))`."
+
+[[api]]
+name = "networkx.to_scipy_sparse_matrix"
+rewrite = "networkx.to_scipy_sparse_array"
+status = "removed"
+package = "networkx"
+version = "3.0"
+fix = "Use `nx.to_scipy_sparse_array`."
+
+[[api]]
+name = "networkx.from_scipy_sparse_matrix"
+rewrite = "networkx.from_scipy_sparse_array"
+status = "removed"
+package = "networkx"
+version = "3.0"
+fix = "Use `nx.from_scipy_sparse_array`."
+
+[[api]]
+name = "networkx.write_yaml"
+status = "removed"
+package = "networkx"
+version = "2.6"
+fix = "Use `yaml.dump(nx.node_link_data(G), f)`."
+
+# -- Third-party: click ---------------------------------------------------------
+
+[[api]]
+name = "click.get_terminal_size"
+status = "removed"
+package = "click"
+version = "8.1"
+fix = "Use `shutil.get_terminal_size`."
+
+[[api]]
+name = "click.BaseCommand"
+status = "deprecated"
+package = "click"
+version = "8.2"
+fix = "Use `click.Command`."
+
+[[api]]
+name = "click.MultiCommand"
+status = "deprecated"
+package = "click"
+version = "8.2"
+fix = "Use `click.Group`."
+
+# -- Third-party: selenium ------------------------------------------------------
+
+[[api]]
+name = "selenium.webdriver.PhantomJS"
+status = "removed"
+package = "selenium"
+version = "4.0"
+fix = "Use headless Chrome or Firefox (`options.add_argument('--headless=new')`)."
+
+[[api]]
+name = "selenium.webdriver.Opera"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `webdriver.Chrome` with the Opera binary and driver."
+
+[[api]]
+name = "selenium.webdriver.Android"
+status = "removed"
+package = "selenium"
+version = "4.0"
+fix = "Use Appium."
+
+# -- Third-party: PyPDF2 --------------------------------------------------------
+
+[[api]]
+name = "PyPDF2.PdfFileReader"
+rewrite = "PyPDF2.PdfReader"
+status = "removed"
+package = "PyPDF2"
+version = "3.0"
+fix = "Use `PdfReader` (and consider `pypdf`, PyPDF2's successor)."
+
+[[api]]
+name = "PyPDF2.PdfFileWriter"
+rewrite = "PyPDF2.PdfWriter"
+status = "removed"
+package = "PyPDF2"
+version = "3.0"
+fix = "Use `PdfWriter`."
+
+[[api]]
+name = "PyPDF2.PdfFileMerger"
+rewrite = "PyPDF2.PdfMerger"
+status = "removed"
+package = "PyPDF2"
+version = "3.0"
+fix = "Use `PdfMerger` (`PdfWriter` in pypdf)."
+
+# -- Third-party: tweepy --------------------------------------------------------
+
+[[api]]
+name = "tweepy.StreamListener"
+status = "removed"
+package = "tweepy"
+version = "4.0"
+fix = "Subclass `tweepy.StreamingClient` (API v2)."
+
+[[api]]
+name = "tweepy.TweepError"
+rewrite = "tweepy.TweepyException"
+status = "removed"
+package = "tweepy"
+version = "4.0"
+fix = "Use `tweepy.TweepyException` (or `tweepy.HTTPException`)."
+
+[[api]]
+name = "tweepy.error"
+status = "removed"
+package = "tweepy"
+version = "4.0"
+fix = "Use `tweepy.errors`."
+
+[[api]]
+name = "tweepy.Stream"
+status = "removed"
+package = "tweepy"
+version = "4.14"
+fix = "Use `tweepy.StreamingClient`."
+
+# -- Third-party: python-telegram-bot -------------------------------------------
+
+[[api]]
+name = "telegram.ext.Filters"
+status = "removed"
+package = "python-telegram-bot"
+version = "20.0"
+fix = "Use the `telegram.ext.filters` module (`filters.TEXT & ~filters.COMMAND`)."
+
+[[api]]
+name = "telegram.ParseMode"
+status = "removed"
+package = "python-telegram-bot"
+version = "20.0"
+fix = "Use `telegram.constants.ParseMode`."
+
+[[api]]
+name = "telegram.ChatAction"
+status = "removed"
+package = "python-telegram-bot"
+version = "20.0"
+fix = "Use `telegram.constants.ChatAction`."
+
+[[api]]
+name = "telegram.ext.Dispatcher"
+status = "removed"
+package = "python-telegram-bot"
+version = "20.0"
+fix = "Build an `Application` with `ApplicationBuilder()`; handlers are `async`."
+
+# -- Third-party: datasets ------------------------------------------------------
+
+[[api]]
+name = "datasets.load_metric"
+status = "removed"
+package = "datasets"
+version = "3.0"
+fix = "Use the `evaluate` library: `evaluate.load(name)`."
+
+[[api]]
+name = "datasets.list_metrics"
+status = "removed"
+package = "datasets"
+version = "3.0"
+fix = "Use `evaluate.list_evaluation_modules()`."
+
+# -- Third-party: huggingface_hub -----------------------------------------------
+
+[[api]]
+name = "huggingface_hub.cached_download"
+status = "removed"
+package = "huggingface_hub"
+version = "0.26"
+fix = "Use `hf_hub_download`."
+
+[[api]]
+name = "huggingface_hub.HfFolder"
+status = "removed"
+package = "huggingface_hub"
+version = "1.0"
+fix = "Use `huggingface_hub.login()` / `get_token()`."
+
+[[api]]
+name = "huggingface_hub.Repository"
+status = "removed"
+package = "huggingface_hub"
+version = "1.0"
+fix = "Use `HfApi` (`upload_file`, `upload_folder`, `snapshot_download`)."
+
+[[api]]
+name = "huggingface_hub.InferenceApi"
+status = "removed"
+package = "huggingface_hub"
+version = "1.0"
+fix = "Use `InferenceClient`."
+
+# -- Third-party: transformers --------------------------------------------------
+
+[[api]]
+name = "transformers.AdamW"
+status = "removed"
+package = "transformers"
+version = "4.50"
+fix = "Use `torch.optim.AdamW`."
+
+[[api]]
+name = "transformers.Conversation"
+status = "removed"
+package = "transformers"
+version = "4.42"
+fix = "Pass a list of chat messages to a `text-generation` pipeline."
+
+[[api]]
+name = "transformers.ConversationalPipeline"
+status = "removed"
+package = "transformers"
+version = "4.42"
+fix = "Use the `text-generation` pipeline with chat messages."
+
+[[api]]
+name = "transformers.TFAutoModel"
+status = "removed"
+package = "transformers"
+version = "5.0"
+fix = "TensorFlow models were dropped; use the PyTorch `AutoModel`."
+
+[[api]]
+name = "transformers.TFBertModel"
+status = "removed"
+package = "transformers"
+version = "5.0"
+fix = "TensorFlow models were dropped; use `BertModel`."
+
+[[api]]
+name = "transformers.FlaxAutoModel"
+status = "removed"
+package = "transformers"
+version = "5.0"
+fix = "Flax models were dropped; use the PyTorch `AutoModel`."
+
+[[api]]
+name = "transformers.AutoModelWithLMHead"
+status = "removed"
+package = "transformers"
+version = "5.0"
+fix = "Use `AutoModelForCausalLM`, `AutoModelForMaskedLM` or `AutoModelForSeq2SeqLM`."
+
+[[api]]
+name = "transformers.TextDataset"
+status = "removed"
+package = "transformers"
+version = "5.0"
+fix = "Use the `datasets` library."
+
+[[api]]
+name = "transformers.LineByLineTextDataset"
+status = "removed"
+package = "transformers"
+version = "5.0"
+fix = "Use the `datasets` library."
+
+[[api]]
+name = "transformers.GlueDataset"
+status = "removed"
+package = "transformers"
+version = "5.20"
+fix = "Use the `datasets` library."
+
+# -- Third-party: streamlit -----------------------------------------------------
+
+[[api]]
+name = "streamlit.cache"
+status = "removed"
+package = "streamlit"
+version = "1.62"
+fix = "Use `st.cache_data` (data) or `st.cache_resource` (connections, models)."
+
+[[api]]
+name = "streamlit.experimental_memo"
+rewrite = "streamlit.cache_data"
+status = "removed"
+package = "streamlit"
+version = "1.37"
+fix = "Use `st.cache_data`."
+
+[[api]]
+name = "streamlit.experimental_singleton"
+rewrite = "streamlit.cache_resource"
+status = "removed"
+package = "streamlit"
+version = "1.37"
+fix = "Use `st.cache_resource`."
+
+[[api]]
+name = "streamlit.experimental_rerun"
+rewrite = "streamlit.rerun"
+status = "removed"
+package = "streamlit"
+version = "1.37"
+fix = "Use `st.rerun`."
+
+[[api]]
+name = "streamlit.experimental_get_query_params"
+status = "removed"
+package = "streamlit"
+version = "1.54"
+fix = "Use `st.query_params`."
+
+[[api]]
+name = "streamlit.experimental_set_query_params"
+status = "removed"
+package = "streamlit"
+version = "1.54"
+fix = "Assign to `st.query_params`."
+
+[[api]]
+name = "streamlit.beta_columns"
+rewrite = "streamlit.columns"
+status = "removed"
+package = "streamlit"
+version = "1.0"
+fix = "Use `st.columns`."
+
+[[api]]
+name = "streamlit.beta_expander"
+rewrite = "streamlit.expander"
+status = "removed"
+package = "streamlit"
+version = "1.0"
+fix = "Use `st.expander`."
+
+[[api]]
+name = "streamlit.beta_container"
+rewrite = "streamlit.container"
+status = "removed"
+package = "streamlit"
+version = "1.0"
+fix = "Use `st.container`."
+
+[[api]]
+name = "streamlit.experimental_data_editor"
+rewrite = "streamlit.data_editor"
+status = "removed"
+package = "streamlit"
+version = "1.37"
+fix = "Use `st.data_editor`."
+
+[[api]]
+name = "streamlit.experimental_user"
+rewrite = "streamlit.user"
+status = "removed"
+package = "streamlit"
+version = "1.54"
+fix = "Use `st.user`."
+
+[[api]]
+name = "streamlit.experimental_fragment"
+rewrite = "streamlit.fragment"
+status = "removed"
+package = "streamlit"
+version = "1.49"
+fix = "Use `st.fragment`."
+
+[[api]]
+name = "streamlit.experimental_dialog"
+rewrite = "streamlit.dialog"
+status = "removed"
+package = "streamlit"
+version = "1.49"
+fix = "Use `st.dialog`."
+
+# -- Third-party: IPython -------------------------------------------------------
+
+[[api]]
+name = "IPython.core.display.display"
+status = "removed"
+package = "IPython"
+version = "9.0"
+fix = "Use `from IPython.display import display`."
+
+[[api]]
+name = "IPython.html"
+status = "removed"
+package = "IPython"
+version = "7.0"
+fix = "Use the `notebook` / `ipywidgets` packages."
+
+[[api]]
+name = "IPython.nbformat"
+status = "removed"
+package = "IPython"
+version = "7.0"
+fix = "Use the `nbformat` package."
+
+[[api]]
+name = "IPython.nbconvert"
+status = "removed"
+package = "IPython"
+version = "7.0"
+fix = "Use the `nbconvert` package."
+
+[[api]]
+name = "IPython.kernel"
+status = "removed"
+package = "IPython"
+version = "8.0"
+fix = "Use `ipykernel` / `jupyter_client`."
+
+# -- Third-party: Celery --------------------------------------------------------
+
+[[api]]
+name = "celery.task"
+status = "removed"
+package = "Celery"
+version = "5.0"
+fix = "Use `@app.task` or `@shared_task` (`from celery import shared_task`)."
+
+[[api]]
+name = "celery.decorators"
+status = "removed"
+package = "Celery"
+version = "5.2"
+fix = "Use `@app.task` or `@shared_task`."
+
+# -- Third-party: urllib3 -------------------------------------------------------
+
+[[api]]
+name = "urllib3.contrib.appengine"
+status = "removed"
+package = "urllib3"
+version = "2.0"
+fix = "App Engine standard supports regular sockets now; use `urllib3.PoolManager`."
+
+[[api]]
+name = "urllib3.packages.six"
+status = "removed"
+package = "urllib3"
+version = "2.0"
+fix = "Depend on `six` directly, or drop Python 2 shims."
+
+[[api]]
+name = "urllib3.util.ssl_.DEFAULT_CIPHERS"
+status = "removed"
+package = "urllib3"
+version = "2.0"
+fix = "Configure an `ssl.SSLContext` and pass `ssl_context=`."
+
+# -- Third-party: pytest --------------------------------------------------------
+
+[[api]]
+name = "pytest.collect"
+status = "removed"
+package = "pytest"
+version = "7.1"
+fix = "Use the classes on `pytest` directly (`pytest.Item`, `pytest.Module`)."
+
+[[api]]
+name = "pytest.Instance"
+status = "removed"
+package = "pytest"
+version = "8.1"
+fix = "Remove it; the `Instance` collector node no longer exists."
+
+# -- Third-party: Starlette -----------------------------------------------------
+
+[[api]]
+name = "starlette.responses.UJSONResponse"
+status = "removed"
+package = "Starlette"
+version = "0.14"
+fix = "Use `JSONResponse`, or `ORJSONResponse` from FastAPI."
+
+# -- Third-party: langchain -----------------------------------------------------
+
+[[api]]
+name = "langchain.chains"
+status = "removed"
+package = "langchain"
+version = "1.0"
+fix = "Legacy chains moved to `langchain-classic`; build with LCEL or `langchain.agents.create_agent`."
+
+[[api]]
+name = "langchain.memory"
+status = "removed"
+package = "langchain"
+version = "1.0"
+fix = "Moved to `langchain-classic`; use LangGraph checkpointers for conversation state."
+
+[[api]]
+name = "langchain.agents.AgentExecutor"
+status = "removed"
+package = "langchain"
+version = "1.0"
+fix = "Use `langchain.agents.create_agent` (LangGraph-based)."
+
+[[api]]
+name = "langchain.callbacks"
+status = "removed"
+package = "langchain"
+version = "1.0"
+fix = "Use `langchain_core.callbacks`."
+
+[[api]]
+name = "langchain.output_parsers"
+status = "removed"
+package = "langchain"
+version = "1.0"
+fix = "Use `langchain_core.output_parsers`."
+
+[[api]]
+name = "langchain.retrievers"
+status = "removed"
+package = "langchain"
+version = "1.0"
+fix = "Moved to `langchain-classic` / `langchain_community.retrievers`."
+
+# -- Third-party: Pillow --------------------------------------------------------
+
+[[api]]
+name = "PIL.PILLOW_VERSION"
+rewrite = "PIL.__version__"
+status = "removed"
+package = "Pillow"
+version = "9.0"
+fix = "Use `PIL.__version__`."
+
+[[api]]
+name = "PIL.Image.VERSION"
+status = "removed"
+package = "Pillow"
+version = "6.0"
+fix = "Use `PIL.__version__`."
+
+# -- Third-party: gradio --------------------------------------------------------
+
+[[api]]
+name = "gradio.inputs"
+status = "removed"
+package = "gradio"
+version = "4.0"
+fix = "Use the components directly: `gr.Textbox()`, `gr.Image()`, ..."
+
+[[api]]
+name = "gradio.outputs"
+status = "removed"
+package = "gradio"
+version = "4.0"
+fix = "Use the components directly: `gr.Textbox()`, `gr.Label()`, ..."
+
+# -- Third-party: abandoned or replaced packages ------------------------------
+
+[[api]]
+name = "nose"
+status = "removed"
+package = "nose"
+message = "is unmaintained and does not import on Python 3.12+ (it needs the removed `imp` module)"
+fix = "Use `pytest` (it runs most nose-style tests unchanged) or `unittest`."
+
+[[api]]
+name = "aioredis"
+status = "removed"
+package = "aioredis"
+message = "is abandoned and does not import on Python 3.12+"
+fix = "Use `redis.asyncio` from redis-py 4.2+ (`from redis import asyncio as aioredis` is a near drop-in)."
+
+[[api]]
+name = "flask_script"
+status = "removed"
+package = "Flask-Script"
+message = "is abandoned and does not import with current Flask"
+fix = "Use Flask's built-in CLI: `@app.cli.command()` and `flask <command>`."
+
+[[api]]
+name = "BeautifulSoup"
+status = "removed"
+package = "BeautifulSoup"
+message = "is BeautifulSoup 3, which only runs on Python 2"
+fix = "`pip install beautifulsoup4` and `from bs4 import BeautifulSoup`."
+
+[[api]]
+name = "botocore.vendored.requests"
+status = "removed"
+package = "botocore"
+message = "no longer bundles the requests library (only exception stubs remain)"
+fix = "Add `requests` to your dependencies and `import requests`, or use `urllib3`."
+
+[[api]]
+name = "google.generativeai"
+status = "deprecated"
+package = "google-generativeai"
+message = "is the legacy Gemini SDK, deprecated in favour of `google-genai`"
+fix = "`pip install google-genai` and `from google import genai`; create a `genai.Client()`."
+
+# -- Third-party: removed methods (matched on any receiver, so only distinctive names) ----
+
+[[method]]
+name = "find_element_by_id"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_element(By.ID, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "find_elements_by_id"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_elements(By.ID, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "find_element_by_name"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_element(By.NAME, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "find_elements_by_name"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_elements(By.NAME, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "find_element_by_xpath"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_element(By.XPATH, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "find_elements_by_xpath"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_elements(By.XPATH, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "find_element_by_css_selector"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_element(By.CSS_SELECTOR, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "find_elements_by_css_selector"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_elements(By.CSS_SELECTOR, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "find_element_by_class_name"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_element(By.CLASS_NAME, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "find_elements_by_class_name"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_elements(By.CLASS_NAME, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "find_element_by_tag_name"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_element(By.TAG_NAME, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "find_elements_by_tag_name"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_elements(By.TAG_NAME, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "find_element_by_link_text"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_element(By.LINK_TEXT, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "find_elements_by_link_text"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_elements(By.LINK_TEXT, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "find_element_by_partial_link_text"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_element(By.PARTIAL_LINK_TEXT, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "find_elements_by_partial_link_text"
+status = "removed"
+package = "selenium"
+version = "4.3"
+fix = "Use `driver.find_elements(By.PARTIAL_LINK_TEXT, value)` (`from selenium.webdriver.common.by import By`)."
+
+[[method]]
+name = "switch_to_frame"
+status = "removed"
+package = "selenium"
+version = "4.0"
+fix = "Use `driver.switch_to.frame(...)`."
+
+[[method]]
+name = "switch_to_window"
+status = "removed"
+package = "selenium"
+version = "4.0"
+fix = "Use `driver.switch_to.window(...)`."
+
+[[method]]
+name = "switch_to_alert"
+status = "removed"
+package = "selenium"
+version = "4.0"
+fix = "Use `driver.switch_to.alert`."
+
+[[method]]
+name = "switch_to_default_content"
+status = "removed"
+package = "selenium"
+version = "4.0"
+fix = "Use `driver.switch_to.default_content()`."
+
+[[method]]
+name = "getNumPages"
+status = "removed"
+package = "PyPDF2"
+version = "3.0"
+fix = "Use `len(reader.pages)`."
+
+[[method]]
+name = "getDocumentInfo"
+status = "removed"
+package = "PyPDF2"
+version = "3.0"
+fix = "Use `reader.metadata`."
+
+[[method]]
+name = "extractText"
+rewrite = "extract_text"
+status = "removed"
+package = "PyPDF2"
+version = "3.0"
+fix = "Use `page.extract_text()`."
+
+[[method]]
+name = "addBlankPage"
+rewrite = "add_blank_page"
+status = "removed"
+package = "PyPDF2"
+version = "3.0"
+fix = "Use `writer.add_blank_page(...)`."
+
+[[method]]
+name = "mergePage"
+rewrite = "merge_page"
+status = "removed"
+package = "PyPDF2"
+version = "3.0"
+fix = "Use `page.merge_page(other)`."
+
+[[method]]
+name = "rotateClockwise"
+status = "removed"
+package = "PyPDF2"
+version = "3.0"
+fix = "Use `page.rotate(angle)`."
+
+[[method]]
+name = "ensure_index"
+rewrite = "create_index"
+status = "removed"
+package = "pymongo"
+version = "4.0"
+fix = "Use `collection.create_index(...)`."
+
+[[method]]
+name = "find_and_modify"
+status = "removed"
+package = "pymongo"
+version = "4.0"
+fix = "Use `find_one_and_update`, `find_one_and_replace` or `find_one_and_delete`."
+
+[[method]]
+name = "collection_names"
+rewrite = "list_collection_names"
+status = "removed"
+package = "pymongo"
+version = "4.0"
+fix = "Use `db.list_collection_names()`."
+
+[[method]]
+name = "database_names"
+rewrite = "list_database_names"
+status = "removed"
+package = "pymongo"
+version = "4.0"
+fix = "Use `client.list_database_names()`."
+
+[[method]]
+name = "initialize_ordered_bulk_op"
+status = "removed"
+package = "pymongo"
+version = "4.0"
+fix = "Use `collection.bulk_write([...])`."
+
+[[method]]
+name = "initialize_unordered_bulk_op"
+status = "removed"
+package = "pymongo"
+version = "4.0"
+fix = "Use `collection.bulk_write([...], ordered=False)`."
+
+[[method]]
+name = "hmset"
+status = "deprecated"
+package = "redis"
+version = "4.0"
+fix = "Use `r.hset(name, mapping={...})`."
+
+[[method]]
+name = "to_msgpack"
+status = "removed"
+package = "pandas"
+version = "1.0"
+fix = "Use `to_parquet` / `to_feather` (pyarrow) for fast binary storage."
+
+[[method]]
+name = "get_ftype_counts"
+status = "removed"
+package = "pandas"
+version = "1.0"
+fix = "Use `df.dtypes.value_counts()`."
+
+[[method]]
+name = "convert_objects"
+status = "removed"
+package = "pandas"
+version = "1.0"
+fix = "Use `pd.to_numeric`, `pd.to_datetime` or `df.infer_objects()`."
+
+[[method]]
+name = "tshift"
+status = "removed"
+package = "pandas"
+version = "2.0"
+fix = "Use `shift(periods, freq=...)`."
+
+[[method]]
+name = "slice_shift"
+status = "removed"
+package = "pandas"
+version = "2.0"
+fix = "Use `shift(periods)`."
+
+[[method]]
+name = "applymap"
+rewrite = "map"
+status = "removed"
+package = "pandas"
+version = "3.0"
+fix = "Use `DataFrame.map(func)`."
+
+[[method]]
+name = "itemset"
+status = "removed"
+package = "NumPy"
+version = "2.0"
+fix = "Assign by index: `arr[idx] = value`."
+
+[[method]]
+name = "nodes_iter"
+status = "removed"
+package = "networkx"
+version = "2.0"
+fix = "Use `G.nodes()`; it already returns a view."
+
+[[method]]
+name = "edges_iter"
+status = "removed"
+package = "networkx"
+version = "2.0"
+fix = "Use `G.edges()`; it already returns a view."
+
+[[method]]
+name = "neighbors_iter"
+status = "removed"
+package = "networkx"
+version = "2.0"
+fix = "Use `G.neighbors(n)`; it already returns an iterator."
+
+[[method]]
+name = "degree_iter"
+status = "removed"
+package = "networkx"
+version = "2.0"
+fix = "Use `G.degree()`."
+
+[[method]]
+name = "adjacency_iter"
+status = "removed"
+package = "networkx"
+version = "2.0"
+fix = "Use `G.adjacency()`."
+
+[[method]]
+name = "from_self"
+status = "removed"
+package = "SQLAlchemy"
+version = "2.0"
+fix = "Build a subquery and select from `aliased(Model, subquery)`."
+
+[[method]]
+name = "get_query_set"
+rewrite = "get_queryset"
+status = "removed"
+package = "Django"
+version = "1.8"
+fix = "Rename it to `get_queryset`."
+
+[[method]]
+name = "multiline_textsize"
+status = "removed"
+package = "Pillow"
+version = "10.0"
+fix = "Use `draw.multiline_textbbox((0, 0), text, font=font)`."
+
+[[method]]
+name = "getsize_multiline"
+status = "removed"
+package = "Pillow"
+version = "10.0"
+fix = "Use `draw.multiline_textbbox((0, 0), text, font=font)`."
+
+[[method]]
+name = "set_axis_bgcolor"
+rewrite = "set_facecolor"
+status = "removed"
+package = "matplotlib"
+version = "2.2"
+fix = "Use `ax.set_facecolor(color)`."
+
+[[method]]
+name = "get_axis_bgcolor"
+rewrite = "get_facecolor"
+status = "removed"
+package = "matplotlib"
+version = "2.2"
+fix = "Use `ax.get_facecolor()`."
+
+[[method]]
+name = "set_color_cycle"
+status = "removed"
+package = "matplotlib"
+version = "2.2"
+fix = "Use `ax.set_prop_cycle(color=[...])`."
+
+[[method]]
+name = "update_with_media"
+status = "removed"
+package = "tweepy"
+version = "4.0"
+fix = "Call `api.media_upload(filename)` then `api.update_status(status, media_ids=[media.media_id])`."
+
+[[method]]
+name = "followers_ids"
+rewrite = "get_follower_ids"
+status = "removed"
+package = "tweepy"
+version = "4.0"
+fix = "Use `api.get_follower_ids(...)`."
+
+[[method]]
+name = "friends_ids"
+rewrite = "get_friend_ids"
+status = "removed"
+package = "tweepy"
+version = "4.0"
+fix = "Use `api.get_friend_ids(...)`."
+
+[[method]]
+name = "statuses_lookup"
+rewrite = "lookup_statuses"
+status = "removed"
+package = "tweepy"
+version = "4.0"
+fix = "Use `api.lookup_statuses(...)`."
+
+[[method]]
+name = "trends_place"
+rewrite = "get_place_trends"
+status = "removed"
+package = "tweepy"
+version = "4.0"
+fix = "Use `api.get_place_trends(...)`."
+
+[[method]]
+name = "batch_encode_plus"
+status = "removed"
+package = "transformers"
+version = "5.0"
+fix = "Call the tokenizer directly: `tokenizer(texts, padding=True, truncation=True)`."
+
+[[method]]
+name = "encode_plus"
+status = "removed"
+package = "transformers"
+version = "5.0"
+fix = "Call the tokenizer directly: `tokenizer(text, ...)`."
+
+[[method]]
+name = "prepare_seq2seq_batch"
+status = "removed"
+package = "transformers"
+version = "5.0"
+fix = "Use `tokenizer(src_texts, text_target=tgt_texts, ...)`."
+
+[[method]]
+name = "as_target_tokenizer"
+status = "removed"
+package = "transformers"
+version = "5.0"
+fix = "Pass targets with `tokenizer(..., text_target=...)`."

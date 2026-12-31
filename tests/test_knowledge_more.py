@@ -105,3 +105,57 @@ def test_sync_reads_unpacked_stub_wheels(tmp_path):
     assert data["source"]["stub_packages"] == ["types_foo-1.0.whl"]
     assert {e["name"] for e in data["api"]} == {"gone", "foo-stubs.old"}
     json.dumps(data)
+
+
+def test_modern_library_removals_are_known():
+    src = """
+        import numpy as np
+        import pandas as pd
+        import streamlit as st
+        import networkx as nx
+        from scipy.integrate import cumtrapz
+        from werkzeug.urls import url_quote
+        from datasets import load_metric
+        from transformers import AdamW
+
+        a = np.trapz([1, 2]) + np.in1d([1], [1])
+        idx = pd.Int64Index([1])
+        data = st.cache(lambda: 1)
+        g = nx.from_numpy_matrix(a)
+    """
+    found = {v.message.split("`")[1] for v in lint(src) if v.code == "LX101"}
+    assert found == {
+        "numpy.trapz", "numpy.in1d", "pandas.Int64Index", "streamlit.cache",
+        "networkx.from_numpy_matrix", "scipy.integrate.cumtrapz", "werkzeug.urls.url_quote",
+        "datasets.load_metric", "transformers.AdamW",
+    }  # fmt: skip
+    # The modern spellings are clean.
+    clean = """
+        import numpy as np
+        import streamlit as st
+        a = np.trapezoid([1, 2]) + np.isin([1], [1]) + np.bool(1) + np.long(1)
+        data = st.cache_data(lambda: 1)
+    """
+    assert [v for v in lint(clean) if v.code == "LX101"] == []
+
+
+def test_distinctive_removed_methods_and_their_rewrites():
+    vs = lint(
+        "el = driver.find_element_by_id('x')\ndf2 = df.applymap(str)\ntext = page.extractText()\n"
+    )
+    assert [v.message.split("`")[1] for v in vs] == [
+        ".find_element_by_id()", ".applymap()", ".extractText()",
+    ]  # fmt: skip
+    assert "By.ID" in vs[0].fix and vs[0].autofix is None
+    assert vs[1].autofix.replacement == "map" and vs[2].autofix.replacement == "extract_text"
+    # Ordinary method names stay out of the pack: Qt's addPage, LanceDB's table_names,
+    # torch's register_module and PyFilesystem's getsize are all real, current APIs.
+    assert lint("w.addPage(p)\ndb.table_names()\nm.register_module('a', b)\nfs.getsize(p)\n") == []
+
+
+def test_abandoned_packages_explain_themselves():
+    [v] = lint("import nose\n")
+    assert "does not import on Python 3.12+" in v.message and "pytest" in v.fix
+    [v] = lint("from BeautifulSoup import BeautifulSoup\n")
+    assert "bs4" in v.fix
+    assert lint("from bs4 import BeautifulSoup\n") == []
